@@ -91,8 +91,24 @@ export default function Home() {
     <main className="min-h-screen bg-background text-on-background">
       {/* 1. Hero Section (Hook) */}
       <section className="relative min-h-[92vh] flex items-center pt-24 pb-16 overflow-hidden">
-        <div className="absolute inset-0 z-0 hero-shader-container">
-          <NetworkShader />
+        <div className="absolute inset-0 z-0 hero-shader-container max-w-[50%] ml-[50%]">
+          {/* Background Video */}
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-35 z-0"
+          >
+            <source
+              src="https://video.wixstatic.com/video/a24c3d_ef848f406f7d4deab464da9e22242cdd/1080p/mp4/file.mp4"
+              type="video/mp4"
+            />
+          </video>
+          {/* Blended WebGL Network Shader overlay */}
+          {/* <div className="absolute inset-0 opacity-80 mix-blend-screen z-10">
+            <NetworkShader />
+          </div> */}
         </div>
         <div className="relative z-10 max-w-container-max mx-auto px-6 md:px-20 grid grid-cols-12 gap-gutter w-full">
           <div className="col-span-12 lg:col-span-9 xl:col-span-8">
@@ -135,11 +151,10 @@ export default function Home() {
         <div className="w-full overflow-hidden">
           <div className="animate-marquee flex gap-16 items-center">
             {tickerItems.concat(tickerItems).map((item, idx) => (
-              <span 
-                key={idx} 
-                className={`font-label-caps text-label-caps tracking-widest whitespace-nowrap text-[13px] flex items-center gap-4 ${
-                  idx % 2 === 0 ? "text-secondary" : "text-on-primary"
-                }`}
+              <span
+                key={idx}
+                className={`font-label-caps text-label-caps tracking-widest whitespace-nowrap text-[13px] flex items-center gap-4 ${idx % 2 === 0 ? "text-secondary" : "text-on-primary"
+                  }`}
               >
                 <span>{item}</span>
                 <span className="w-1.5 h-1.5 bg-outline opacity-40"></span>
@@ -298,8 +313,8 @@ export default function Home() {
                 <span className="font-label-caps text-label-caps text-secondary block mb-8 uppercase tracking-widest">SUCCESS STORIES</span>
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-16 h-16 rounded-full overflow-hidden grayscale border border-outline/20">
-                    <img 
-                      alt="Alex Rivers" 
+                    <img
+                      alt="Alex Rivers"
                       className="w-full h-full object-cover"
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6G5_XKeIqi6cxHeIiep7iic5R5MAmuONbvnuu_iw8UniUPvh6esKloRlajTwlu1PRqqrHg9s0ENXZdtXDUxwxmKmSBUd3ucMmBbfGs8l1Mw2cDAKl9dCLGvceDvD8pKijj7aMITKBDYr3lrZXOu06X0_KoZ8J71aGJA_MtT0PdoJZQwlczEWrh993TEo-14g71ogMiYFEl4vBmL5U94GuxrZdqDWZ-OvJvDj1EXbumy_B2y4VU5Po_rrkKvp2yh9SmwUFMZFpzoAR"
                     />
@@ -321,12 +336,12 @@ export default function Home() {
             {/* Right Column: Visual Showcase */}
             <div className="col-span-12 lg:col-span-6 lg:col-start-7 relative mt-10 lg:mt-0">
               <div className="aspect-[16/10] overflow-hidden bg-primary-container relative group border border-outline-variant/20">
-                <img 
-                  alt="FreightFlow logistics mockup" 
+                <img
+                  alt="FreightFlow logistics mockup"
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa8WCNoekcWGqG1AgNKdu49qN-yH_M2r__cqQ0CRixPyq5mHfTPqhwZg4jSOrsAogMHkSUVpwB7mMCJZTeJ7lBJwE7KBDC7_s1aAj83LbrCQkjPc6mptJZbcSMWgvHq7LKgKhJ9LdKW22UmU9IX5XPz6z466fkOjsL4AEMK988y9mr2IAJfk6RPmY_ZZtqDTXRT-YwDDgSKTMaN1kdidT14YUAKMTuQr2XIQgjGSP_oTJGLsMCFDyYarGiAl_YACkiUJLNj0kaaxWi"
                 />
-                
+
                 {/* Floating Tags */}
                 <div className="absolute top-6 left-6 bg-secondary text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
                   Autonomous Networks
@@ -441,11 +456,10 @@ export default function Home() {
                 <button
                   key={region}
                   onClick={() => setActiveRegion(region)}
-                  className={`px-6 py-4 font-headline-md text-[20px] lg:text-[24px] text-left transition-all duration-300 uppercase tracking-widest ${
-                    activeRegion === region
-                      ? "bg-secondary text-on-secondary font-bold"
-                      : "hover:bg-surface-container text-on-surface-variant"
-                  }`}
+                  className={`px-6 py-4 font-headline-md text-[20px] lg:text-[24px] text-left transition-all duration-300 uppercase tracking-widest ${activeRegion === region
+                    ? "bg-secondary text-on-secondary font-bold"
+                    : "hover:bg-surface-container text-on-surface-variant"
+                    }`}
                 >
                   {region}
                 </button>
@@ -456,8 +470,8 @@ export default function Home() {
             <div className="col-span-12 lg:col-span-8 lg:pl-12">
               <div className="space-y-6">
                 {regionsData[activeRegion].map((item, idx) => (
-                  <div 
-                    key={idx} 
+                  <div
+                    key={idx}
                     className="flex flex-col md:flex-row md:items-center justify-between p-6 border border-outline-variant bg-background hover:border-secondary transition-colors duration-300"
                   >
                     <div>
