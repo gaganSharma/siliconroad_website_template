@@ -160,8 +160,24 @@ export default function Portfolio() {
   return (
     <main className="mt-20 min-h-screen bg-background text-on-background">
       {/* 1. Hero Section (Atomico Headline & Integrated Metrics Grid) */}
-      <section className="px-6 md:px-20 py-24 max-w-container-max mx-auto border-b border-outline-variant/30">
-        <div className="grid grid-cols-12 gap-gutter items-baseline">
+      <section className="relative px-6 md:px-20 py-24 max-w-container-max mx-auto border-b border-outline-variant/30 overflow-hidden">
+        <div className="absolute inset-0 z-0 hero-shader-container max-w-[50%] ml-[50%]">
+          {/* Background Video */}
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-35 z-0"
+          >
+            <source
+              src="https://video.wixstatic.com/video/a24c3d_ef848f406f7d4deab464da9e22242cdd/1080p/mp4/file.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+
+        <div className="relative z-10 grid grid-cols-12 gap-gutter items-baseline">
           <div className="col-span-12 lg:col-span-8">
             <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest block mb-4">
               OUR PARTNERSHIPS
@@ -172,34 +188,6 @@ export default function Portfolio() {
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">
               Silicon Road Ventures backs pioneers building foundational technologies from Series A and beyond. We bring operational DNA, enterprise retail networks, and capital conviction to every table.
             </p>
-          </div>
-        </div>
-
-        {/* Integrated Metrics Panel */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter mt-12 pt-12 border-t border-outline-variant/40">
-          <div className="border-l border-outline-variant/50 pl-6">
-            <span className="font-display-xl text-[44px] md:text-[56px] text-secondary font-bold block mb-1">50+</span>
-            <span className="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">
-              Portfolio Companies
-            </span>
-          </div>
-          <div className="border-l border-outline-variant/50 pl-6">
-            <span className="font-display-xl text-[44px] md:text-[56px] text-secondary font-bold block mb-1">$500M+</span>
-            <span className="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">
-              Capital Deployed
-            </span>
-          </div>
-          <div className="border-l border-outline-variant/50 pl-6">
-            <span className="font-display-xl text-[44px] md:text-[56px] text-secondary font-bold block mb-1">1000+</span>
-            <span className="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">
-              Founder Network
-            </span>
-          </div>
-          <div className="border-l border-outline-variant/50 pl-6">
-            <span className="font-display-xl text-[44px] md:text-[56px] text-secondary font-bold block mb-1">20+</span>
-            <span className="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">
-              Successful Exits
-            </span>
           </div>
         </div>
       </section>
@@ -220,8 +208,8 @@ export default function Portfolio() {
                 key={cat}
                 onClick={() => setFilter(cat)}
                 className={`font-button text-button uppercase tracking-widest transition-all pb-1 ${filter === cat
-                    ? "border-b-2 border-secondary text-secondary font-bold"
-                    : "text-on-surface-variant hover:text-primary"
+                  ? "border-b-2 border-secondary text-secondary font-bold"
+                  : "text-on-surface-variant hover:text-primary"
                   }`}
               >
                 {cat}
@@ -354,9 +342,9 @@ export default function Portfolio() {
                 <button
                   key={idx}
                   onClick={() => setActiveQuote(idx)}
-                  className={`w-12 h-12 transition-all font-button text-[14px] font-bold ${activeQuote === idx
-                      ? "bg-secondary text-on-secondary"
-                      : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
+                  className={`w-12 h-12 transition-all rounded-full font-button text-[14px] font-bold ${activeQuote === idx
+                    ? "bg-secondary text-on-secondary"
+                    : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
                     }`}
                 >
                   0{idx + 1}

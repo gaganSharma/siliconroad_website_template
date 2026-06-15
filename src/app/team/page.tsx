@@ -90,8 +90,8 @@ export default function Team() {
         <h2 className="font-label-caps text-label-caps uppercase mb-16">Leadership</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
           {/* Partner 1 */}
-          <div className="flex flex-col gap-8">
-            <div className="aspect-[4/5] bg-surface-container overflow-hidden group relative">
+          <div className="flex flex-col gap-8 items-center">
+            <div className="aspect-[4/5] bg-surface-container overflow-hidden group relative max-w-[67%] mx-auto md:mx-0">
               <img
                 alt="Managing Partner"
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
@@ -122,8 +122,8 @@ export default function Team() {
           </div>
 
           {/* Partner 2 */}
-          <div className="flex flex-col gap-8">
-            <div className="aspect-[4/5] bg-surface-container overflow-hidden group relative">
+          <div className="flex flex-col gap-8 items-center">
+            <div className="aspect-[4/5] bg-surface-container overflow-hidden group relative max-w-[67%] mx-auto md:mx-0">
               <img
                 alt="General Partner"
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
@@ -212,9 +212,8 @@ export default function Team() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`pb-1 hover:text-secondary transition-all ${
-                  filter === cat ? "border-b-2 border-secondary text-secondary" : "text-primary"
-                }`}
+                className={`pb-1 hover:text-secondary transition-all ${filter === cat ? "border-b-2 border-secondary text-secondary" : "text-primary"
+                  }`}
               >
                 {cat === "ops" ? "Operations" : cat}
               </button>
@@ -224,7 +223,7 @@ export default function Team() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter" id="team-container">
           {filteredTeam.map((member, i) => (
-            <div key={i} className="team-card group cursor-pointer reveal-on-scroll">
+            <div key={i} className="team-card group cursor-pointer reveal-on-scroll max-w-[67%] mx-auto text-center">
               <div className="aspect-square bg-surface-container overflow-hidden mb-6">
                 <img
                   alt={member.alt}
@@ -247,7 +246,7 @@ export default function Team() {
           <div className="col-span-12 md:col-span-5">
             <img
               alt="Studio Space"
-              className="w-full grayscale border border-primary"
+              className="w-full grayscale border border-primary max-w-[67%] mx-auto md:mx-0"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNcG_5N9PEl-C2O-eZMZm-e9pzApOg7WqZH0THa6gRwjwG6vfXmnqel4FlZ7o8lQDL9uhVe0PnLWWDjHPfNeT8Y3WcN_XZCNW4Y2w9JbAz6BikC6AJ4Ji2zA3IyKKg4wnWKSB_9pRq_G_Fe1SZsolg3Y6R-f3SOki51LFHUOe_qAjPeqISpc42HsjvtXr27McxgHn4v9fWI9dWLcnMX-J_KIvWrG3jgIOQL8UJf4Os8wmAqbB3oFbjRifDKUe1nat2RfC9AKfGRAFY"
             />
           </div>

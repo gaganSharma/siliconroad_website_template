@@ -105,10 +105,6 @@ export default function Home() {
               type="video/mp4"
             />
           </video>
-          {/* Blended WebGL Network Shader overlay */}
-          {/* <div className="absolute inset-0 opacity-80 mix-blend-screen z-10">
-            <NetworkShader />
-          </div> */}
         </div>
         <div className="relative z-10 max-w-container-max mx-auto px-6 md:px-20 grid grid-cols-12 gap-gutter w-full">
           <div className="col-span-12 lg:col-span-9 xl:col-span-8">
@@ -146,89 +142,180 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Active Locations Ticker (Ticker Row) */}
-      <section className="bg-primary text-on-primary py-8 border-y border-outline-variant/10 overflow-hidden relative z-10 select-none">
-        <div className="w-full overflow-hidden">
-          <div className="animate-marquee flex gap-16 items-center">
-            {tickerItems.concat(tickerItems).map((item, idx) => (
-              <span
-                key={idx}
-                className={`font-label-caps text-label-caps tracking-widest whitespace-nowrap text-[13px] flex items-center gap-4 ${idx % 2 === 0 ? "text-secondary" : "text-on-primary"
-                  }`}
-              >
-                <span>{item}</span>
-                <span className="w-1.5 h-1.5 bg-outline opacity-40"></span>
-              </span>
-            ))}
+      {/* 2. Featured Partnerships (Full-Screen Sticky Stacking Cards Showcase) */}
+      <section className="bg-primary text-on-primary">
+        <div className="relative">
+          {/* Card 1: FreightFlow */}
+          <div className="sticky top-0 bg-[#000800] border-b border-outline-variant/10 min-h-screen w-full flex items-center shadow-[0_-15px_30px_-15px_rgba(250,216,20,0.15)] transition-all duration-300">
+            <div className="max-w-container-max mx-auto px-6 md:px-20 grid grid-cols-12 gap-gutter items-center w-full py-24">
+              <div className="col-span-12 mb-12">
+                <span className="font-label-caps text-label-caps text-secondary block mb-2 uppercase tracking-widest">SUCCESS STORIES</span>
+                <h2 className="font-display-xl text-display-xl-mobile md:text-headline-lg font-bold leading-none text-on-primary">Featured Partnerships</h2>
+              </div>
+
+              {/* Left Column: Founder details */}
+              <div className="col-span-12 lg:col-span-5 flex flex-col justify-between h-full">
+                <div>
+                  <span className="font-label-caps text-[10px] text-secondary block mb-6 uppercase tracking-wider font-bold">CASE STUDY 01</span>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-full overflow-hidden grayscale border border-outline/20">
+                      <img
+                        alt="Alex Rivers"
+                        className="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6G5_XKeIqi6cxHeIiep7iic5R5MAmuONbvnuu_iw8UniUPvh6esKloRlajTwlu1PRqqrHg9s0ENXZdtXDUxwxmKmSBUd3ucMmBbfGs8l1Mw2cDAKl9dCLGvceDvD8pKijj7aMITKBDYr3lrZXOu06X0_KoZ8J71aGJA_MtT0PdoJZQwlczEWrh993TEo-14g71ogMiYFEl4vBmL5U94GuxrZdqDWZ-OvJvDj1EXbumy_B2y4VU5Po_rrkKvp2yh9SmwUFMZFpzoAR"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-button text-button font-bold uppercase text-on-primary">Alex Rivers</h4>
+                      <p className="font-label-caps text-[10px] text-secondary uppercase">Founder & CEO, FreightFlow</p>
+                    </div>
+                  </div>
+                  <blockquote className="font-body-lg text-body-lg md:text-2xl italic font-normal leading-tight mb-8 text-on-primary/95">
+                    &quot;When I started building FreightFlow, I wasn&apos;t trying to create just another logistics firm. I was trying to build the shipping infrastructure I wished I had when I was running e-commerce shops. Silicon Road has been the partner helping us build it.&quot;
+                  </blockquote>
+                </div>
+                <button className="self-start bg-secondary text-primary hover:bg-on-primary hover:text-primary transition-all duration-300 px-8 py-3.5 font-button text-button uppercase tracking-widest cursor-pointer">
+                  Read Story
+                </button>
+              </div>
+
+              {/* Right Column: Visual Showcase */}
+              <div className="col-span-12 lg:col-span-6 lg:col-start-7 relative mt-10 lg:mt-0">
+                <div className="aspect-[16/10] overflow-hidden bg-primary-container relative group border border-outline-variant/20">
+                  <img
+                    alt="FreightFlow logistics mockup"
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa8WCNoekcWGqG1AgNKdu49qN-yH_M2r__cqQ0CRixPyq5mHfTPqhwZg4jSOrsAogMHkSUVpwB7mMCJZTeJ7lBJwE7KBDC7_s1aAj83LbrCQkjPc6mptJZbcSMWgvHq7LKgKhJ9LdKW22UmU9IX5XPz6z466fkOjsL4AEMK988y9mr2IAJfk6RPmY_ZZtqDTXRT-YwDDgSKTMaN1kdidT14YUAKMTuQr2XIQgjGSP_oTJGLsMCFDyYarGiAl_YACkiUJLNj0kaaxWi"
+                  />
+                  {/* Floating Tags */}
+                  <div className="absolute top-6 left-6 bg-secondary text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
+                    Autonomous Networks
+                  </div>
+                  <div className="absolute bottom-12 left-6 bg-primary text-secondary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold border border-secondary/20">
+                    Last-Mile Delivery
+                  </div>
+                  <div className="absolute bottom-6 right-6 bg-background text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
+                    Real-Time Tracking
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          {/* Card 2: PayNode */}
+          <div className="sticky top-0 bg-[#060e05] border-b border-outline-variant/10 min-h-screen w-full flex items-center shadow-[0_-15px_30px_-15px_rgba(250,216,20,0.15)] transition-all duration-300">
+            <div className="max-w-container-max mx-auto px-6 md:px-20 grid grid-cols-12 gap-gutter items-center w-full py-24">
+              {/* Left Column: Founder details */}
+              <div className="col-span-12 lg:col-span-5 flex flex-col justify-between h-full">
+                <div>
+                  <span className="font-label-caps text-[10px] text-secondary block mb-6 uppercase tracking-wider font-bold">CASE STUDY 02</span>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-full overflow-hidden grayscale border border-outline/20">
+                      <img
+                        alt="Sarah Chen"
+                        className="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6G5_XKeIqi6cxHeIiep7iic5R5MAmuONbvnuu_iw8UniUPvh6esKloRlajTwlu1PRqqrHg9s0ENXZdtXDUxwxmKmSBUd3ucMmBbfGs8l1Mw2cDAKl9dCLGvceDvD8pKijj7aMITKBDYr3lrZXOu06X0_KoZ8J71aGJA_MtT0PdoJZQwlczEWrh993TEo-14g71ogMiYFEl4vBmL5U94GuxrZdqDWZ-OvJvDj1EXbumy_B2y4VU5Po_rrkKvp2yh9SmwUFMZFpzoAR"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-button text-button font-bold uppercase text-on-primary">Sarah Chen</h4>
+                      <p className="font-label-caps text-[10px] text-secondary uppercase">CEO, PayNode</p>
+                    </div>
+                  </div>
+                  <blockquote className="font-body-lg text-body-lg md:text-2xl italic font-normal leading-tight mb-8 text-on-primary/95">
+                    &quot;PayNode&apos;s borderless settlement engine is designed for the absolute complexity of modern cross-border transactions. With Silicon Road&apos;s deep expertise in global fintech frameworks, we scaled commercial velocity by 10x in our first year.&quot;
+                  </blockquote>
+                </div>
+                <button className="self-start bg-secondary text-primary hover:bg-on-primary hover:text-primary transition-all duration-300 px-8 py-3.5 font-button text-button uppercase tracking-widest cursor-pointer">
+                  Read Story
+                </button>
+              </div>
+
+              {/* Right Column: Visual Showcase */}
+              <div className="col-span-12 lg:col-span-6 lg:col-start-7 relative mt-10 lg:mt-0">
+                <div className="aspect-[16/10] overflow-hidden bg-primary-container relative group border border-outline-variant/20">
+                  <img
+                    alt="PayNode ledger mockup"
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoF3RzoFI-qezXOj-vje5La1-zuqO_1qqiirEwAB78Es926e7ZhL2fkzBgoCS2fuu2Ggn_VOPdt9W0Gn1vYwbxN2TKKvAV41TQPqH1atxc5Ksw5O-7XtZdSKry_u2jg2WWWk5u5L9KfWO7RU1V3E-NP1ydlZPmyspnsZ-ajDh_5t5cFUezouCM-8REesOYW6r55kNDJTB1brxars8DLNfBSeQj-bOR7cRj0oYHQ-wS2ZgA9FIrsnW7u5Wg8xMT-7r1wcluEiGVEpbE"
+                  />
+                  {/* Floating Tags */}
+                  <div className="absolute top-6 left-6 bg-secondary text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
+                    Cross-Border Settlement
+                  </div>
+                  <div className="absolute bottom-12 left-6 bg-primary text-secondary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold border border-secondary/20">
+                    Real-Time Ledger
+                  </div>
+                  <div className="absolute bottom-6 right-6 bg-background text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
+                    B2B Commerce
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: MirrorAI */}
+          <div className="sticky top-0 bg-[#0d150c] border-b border-outline-variant/10 min-h-screen w-full flex items-center shadow-[0_-15px_30px_-15px_rgba(250,216,20,0.15)] transition-all duration-300">
+            <div className="max-w-container-max mx-auto px-6 md:px-20 grid grid-cols-12 gap-gutter items-center w-full py-24">
+              {/* Left Column: Founder details */}
+              <div className="col-span-12 lg:col-span-5 flex flex-col justify-between h-full">
+                <div>
+                  <span className="font-label-caps text-[10px] text-secondary block mb-6 uppercase tracking-wider font-bold">CASE STUDY 03</span>
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-16 h-16 rounded-full overflow-hidden grayscale border border-outline/20">
+                      <img
+                        alt="Sam Rivera"
+                        className="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa8WCNoekcWGqG1AgNKdu49qN-yH_M2r__cqQ0CRixPyq5mHfTPqhwZg4jSOrsAogMHkSUVpwB7mMCJZTeJ7lBJwE7KBDC7_s1aAj83LbrCQkjPc6mptJZbcSMWgvHq7LKgKhJ9LdKW22UmU9IX5XPz6z466fkOjsL4AEMK988y9mr2IAJfk6RPmY_ZZtqDTXRT-YwDDgSKTMaN1kdidT14YUAKMTuQr2XIQgjGSP_oTJGLsMCFDyYarGiAl_YACkiUJLNj0kaaxWi"
+                      />
+                    </div>
+                    <div>
+                      <h4 className="font-button text-button font-bold uppercase text-on-primary">Sam Rivera</h4>
+                      <p className="font-label-caps text-[10px] text-secondary uppercase">Co-Founder & CTO, MirrorAI</p>
+                    </div>
+                  </div>
+                  <blockquote className="font-body-lg text-body-lg md:text-2xl italic font-normal leading-tight mb-8 text-on-primary/95">
+                    &quot;MirrorAI is changing virtual fitting and inventory prediction at scale. The Silicon Road team plugged us directly into live pilots with global retailers, taking us from sandbox tests to production margins in under three months.&quot;
+                  </blockquote>
+                </div>
+                <button className="self-start bg-secondary text-primary hover:bg-on-primary hover:text-primary transition-all duration-300 px-8 py-3.5 font-button text-button uppercase tracking-widest cursor-pointer">
+                  Read Story
+                </button>
+              </div>
+
+              {/* Right Column: Visual Showcase */}
+              <div className="col-span-12 lg:col-span-6 lg:col-start-7 relative mt-10 lg:mt-0">
+                <div className="aspect-[16/10] overflow-hidden bg-primary-container relative group border border-outline-variant/20">
+                  <img
+                    alt="MirrorAI virtual showroom mockup"
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnnjlnVxrPraTlT9_a2WREiH2fyC4qU3saBQM2FFJHdPIvIn3yEEfR9BMfnCKKWtf14caKCVqN1rFm_dZPqI0Uk5_FYQk6Jo2H-98zBWEs8MkV20xZ9m8Q-Wm4W0mlN9iKYOWboGdRXr7zGxPJzv1SlbKxv2nKCAMmJUNQTFuhbgsz1tcUULDCfE7sdQasatbB7fGU_X4aqX89hamOOaHmRTep20przYRaOs6ZMqgMTvtDvwnmELLWMvZltMFG9eTK3nsfK6SCGPe9"
+                  />
+                  {/* Floating Tags */}
+                  <div className="absolute top-6 left-6 bg-secondary text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
+                    Predictive Inventory
+                  </div>
+                  <div className="absolute bottom-12 left-6 bg-primary text-secondary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold border border-secondary/20">
+                    Generative Virtual Fitting
+                  </div>
+                  <div className="absolute bottom-6 right-6 bg-background text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
+                    Omnichannel AI
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-[#0d150c] text-center pb-24">
+          <Link href="/portfolio" className="font-button text-button uppercase tracking-widest text-on-primary hover:text-secondary transition-colors inline-flex items-center gap-2">
+            Explore all partnerships
+            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </Link>
         </div>
       </section>
 
-      {/* 3. The Value Proposition ("Why Silicon Road") */}
-      <section className="py-section-gap max-w-container-max mx-auto px-6 md:px-20 reveal-on-scroll">
-        <div className="grid grid-cols-12 gap-gutter mb-16">
-          <div className="col-span-12 lg:col-span-5">
-            <span className="font-label-caps text-label-caps text-secondary block mb-4">THE PLATFORM</span>
-            <h2 className="font-display-xl text-display-xl-mobile md:text-headline-lg font-bold leading-tight">
-              Day zero conviction for builders.
-            </h2>
-          </div>
-          <div className="col-span-12 lg:col-span-7 flex items-end">
-            <p className="font-body-lg text-body-lg text-on-surface-variant">
-              Silicon Road Ventures is more than seed funding. We provide a customized system built specifically to help commerce-tech leaders scale from initial brainstorming to multi-national distribution.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Column 1 */}
-          <div className="border border-outline-variant p-10 hover:border-secondary transition-all duration-300 flex flex-col justify-between h-full bg-surface-container-lowest">
-            <div>
-              <span className="font-display-xl text-headline-lg text-secondary block mb-8">01</span>
-              <h3 className="font-headline-md text-headline-md mb-4 font-bold">Co-Founder matching</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant">
-                We bring together complementary talent. Engineers pair with domain expert commercial operators to build highly resilient foundations.
-              </p>
-            </div>
-            <div className="mt-8 pt-4 border-t border-outline-variant/30 flex items-center justify-between text-primary hover:text-secondary transition-colors cursor-pointer">
-              <span className="font-button text-button uppercase tracking-wider">How we match</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </div>
-          </div>
-
-          {/* Column 2 */}
-          <div className="border border-outline-variant p-10 hover:border-secondary transition-all duration-300 flex flex-col justify-between h-full bg-surface-container-lowest">
-            <div>
-              <span className="font-display-xl text-headline-lg text-secondary block mb-8">02</span>
-              <h3 className="font-headline-md text-headline-md mb-4 font-bold">Upfront Pre-seed</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant">
-                Institutional backing at inception. We provide immediate pre-seed capital upon team matching so you can focus entirely on constructing your core product.
-              </p>
-            </div>
-            <div className="mt-8 pt-4 border-t border-outline-variant/30 flex items-center justify-between text-primary hover:text-secondary transition-colors cursor-pointer">
-              <span className="font-button text-button uppercase tracking-wider">Our term sheet</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </div>
-          </div>
-
-          {/* Column 3 */}
-          <div className="border border-outline-variant p-10 hover:border-secondary transition-all duration-300 flex flex-col justify-between h-full bg-surface-container-lowest">
-            <div>
-              <span className="font-display-xl text-headline-lg text-secondary block mb-8">03</span>
-              <h3 className="font-headline-md text-headline-md mb-4 font-bold">Omnichannel Ecosystem</h3>
-              <p className="font-body-md text-body-md text-on-surface-variant">
-                Direct connections to enterprise retail channels, supply chains, logistics leaders, and global infrastructure hubs.
-              </p>
-            </div>
-            <div className="mt-8 pt-4 border-t border-outline-variant/30 flex items-center justify-between text-primary hover:text-secondary transition-colors cursor-pointer">
-              <span className="font-button text-button uppercase tracking-wider">View network</span>
-              <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. How it Works ("The Residency Model") */}
+      {/* 3. How it Works ("The Residency Model") */}
       <section className="py-section-gap bg-surface-container-low border-y border-outline-variant/50">
         <div className="max-w-container-max mx-auto px-6 md:px-20 reveal-on-scroll">
           <div className="grid grid-cols-12 gap-gutter mb-20">
@@ -303,69 +390,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Featured Partnerships (FreightFlow showcase with dark green background) */}
-      <section className="bg-primary text-on-primary py-section-gap reveal-on-scroll">
-        <div className="max-w-container-max mx-auto px-6 md:px-20">
-          <div className="grid grid-cols-12 gap-gutter items-center mb-16">
-            {/* Left Column: Founder details */}
-            <div className="col-span-12 lg:col-span-5 flex flex-col justify-between h-full">
-              <div>
-                <span className="font-label-caps text-label-caps text-secondary block mb-8 uppercase tracking-widest">SUCCESS STORIES</span>
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-16 h-16 rounded-full overflow-hidden grayscale border border-outline/20">
-                    <img
-                      alt="Alex Rivers"
-                      className="w-full h-full object-cover"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6G5_XKeIqi6cxHeIiep7iic5R5MAmuONbvnuu_iw8UniUPvh6esKloRlajTwlu1PRqqrHg9s0ENXZdtXDUxwxmKmSBUd3ucMmBbfGs8l1Mw2cDAKl9dCLGvceDvD8pKijj7aMITKBDYr3lrZXOu06X0_KoZ8J71aGJA_MtT0PdoJZQwlczEWrh993TEo-14g71ogMiYFEl4vBmL5U94GuxrZdqDWZ-OvJvDj1EXbumy_B2y4VU5Po_rrkKvp2yh9SmwUFMZFpzoAR"
-                    />
-                  </div>
-                  <div>
-                    <h4 className="font-button text-button font-bold uppercase text-on-primary">Alex Rivers</h4>
-                    <p className="font-label-caps text-[10px] text-secondary uppercase">Founder & CEO, FreightFlow</p>
-                  </div>
-                </div>
-                <blockquote className="font-body-lg text-body-lg md:text-2xl italic font-normal leading-tight mb-8 text-on-primary/95">
-                  &quot;When I started building FreightFlow, I wasn&apos;t trying to create just another logistics firm. I was trying to build the shipping infrastructure I wished I had when I was running e-commerce shops. Silicon Road has been the partner helping us build it.&quot;
-                </blockquote>
-              </div>
-              <button className="self-start bg-secondary text-primary hover:bg-on-primary hover:text-primary transition-all duration-300 px-8 py-3.5 font-button text-button uppercase tracking-widest cursor-pointer active:opacity-75">
-                Read Case Study
-              </button>
-            </div>
-
-            {/* Right Column: Visual Showcase */}
-            <div className="col-span-12 lg:col-span-6 lg:col-start-7 relative mt-10 lg:mt-0">
-              <div className="aspect-[16/10] overflow-hidden bg-primary-container relative group border border-outline-variant/20">
-                <img
-                  alt="FreightFlow logistics mockup"
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa8WCNoekcWGqG1AgNKdu49qN-yH_M2r__cqQ0CRixPyq5mHfTPqhwZg4jSOrsAogMHkSUVpwB7mMCJZTeJ7lBJwE7KBDC7_s1aAj83LbrCQkjPc6mptJZbcSMWgvHq7LKgKhJ9LdKW22UmU9IX5XPz6z466fkOjsL4AEMK988y9mr2IAJfk6RPmY_ZZtqDTXRT-YwDDgSKTMaN1kdidT14YUAKMTuQr2XIQgjGSP_oTJGLsMCFDyYarGiAl_YACkiUJLNj0kaaxWi"
-                />
-
-                {/* Floating Tags */}
-                <div className="absolute top-6 left-6 bg-secondary text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
-                  Autonomous Networks
-                </div>
-                <div className="absolute bottom-12 left-6 bg-primary text-secondary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold border border-secondary/20">
-                  Last-Mile Delivery
-                </div>
-                <div className="absolute bottom-6 right-6 bg-background text-primary px-4 py-1.5 font-label-caps text-[10px] uppercase tracking-wider font-bold">
-                  Real-Time Tracking
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-center pt-8 border-t border-on-primary-container/20">
-            <Link href="/portfolio" className="font-button text-button uppercase tracking-widest text-on-primary hover:text-secondary transition-colors inline-flex items-center gap-2">
-              Explore all partnerships
-              <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Silicon Insights (Thought Leadership Feed) */}
+      {/* 4. Silicon Insights (Thought Leadership Feed) */}
       <section className="py-section-gap max-w-container-max mx-auto px-6 md:px-20 reveal-on-scroll">
         <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-6">
           <div>
@@ -437,72 +462,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. Global Hubs Region Selector */}
-      <section className="py-section-gap bg-surface-container-lowest border-t border-outline-variant/60">
-        <div className="max-w-container-max mx-auto px-6 md:px-20 reveal-on-scroll">
-          <div className="grid grid-cols-12 gap-gutter mb-12">
-            <div className="col-span-12 lg:col-span-6">
-              <span className="font-label-caps text-label-caps text-secondary block mb-4">GLOBAL PRESENCE</span>
-              <h2 className="font-display-xl text-display-xl-mobile md:text-headline-lg font-bold leading-tight">
-                Find your nearest cohort.
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-12 gap-gutter">
-            {/* Region Selector Tab Buttons */}
-            <div className="col-span-12 lg:col-span-4 flex flex-row lg:flex-col gap-4 mb-8 lg:mb-0 border-b lg:border-b-0 lg:border-r border-outline-variant pb-6 lg:pb-0 lg:pr-8">
-              {(["Americas", "Europe", "Asia Pacific"] as Region[]).map((region) => (
-                <button
-                  key={region}
-                  onClick={() => setActiveRegion(region)}
-                  className={`px-6 py-4 font-headline-md text-[20px] lg:text-[24px] text-left transition-all duration-300 uppercase tracking-widest ${activeRegion === region
-                    ? "bg-secondary text-on-secondary font-bold"
-                    : "hover:bg-surface-container text-on-surface-variant"
-                    }`}
-                >
-                  {region}
-                </button>
-              ))}
-            </div>
-
-            {/* Region Cities List */}
-            <div className="col-span-12 lg:col-span-8 lg:pl-12">
-              <div className="space-y-6">
-                {regionsData[activeRegion].map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="flex flex-col md:flex-row md:items-center justify-between p-6 border border-outline-variant bg-background hover:border-secondary transition-colors duration-300"
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-2">
-                        <h3 className="font-headline-md text-[22px] font-bold">{item.city}</h3>
-                        <span className="bg-primary/5 text-secondary px-2 py-0.5 font-label-caps text-[9px] uppercase tracking-wider font-bold border border-secondary/20">
-                          {item.status}
-                        </span>
-                      </div>
-                      <p className="font-body-md text-[15px] text-on-surface-variant">
-                        Cohort: <span className="text-primary font-bold font-button">{item.cohort}</span>
-                      </p>
-                    </div>
-                    <div className="mt-4 md:mt-0 flex flex-col md:items-end">
-                      <span className="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-wider block mb-1">
-                        Deadline
-                      </span>
-                      <span className="font-button text-[14px] font-bold text-primary block mb-3">
-                        {item.deadline}
-                      </span>
-                      <button className="bg-primary text-on-primary hover:bg-secondary hover:text-on-secondary px-6 py-2.5 font-button text-[11px] uppercase tracking-widest transition-colors duration-300">
-                        Apply Hub
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
