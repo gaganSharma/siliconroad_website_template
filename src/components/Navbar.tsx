@@ -22,8 +22,8 @@ export default function Navbar() {
           href="/"
           className="flex items-center gap-3 font-display-xl text-headline-md font-bold tracking-tighter text-primary hover:opacity-85 transition-opacity"
         >
-          <Image src="/logo.png" alt="Silicon Road" width={75} height={75} />
-          <span>SILICON ROAD</span>
+          <Image src="/logo-transparent.png" alt="Silicon Road" width={300} height={140} />
+          {/* <span>SILICON ROAD</span> */}
         </Link>
 
         {/* Desktop Links */}

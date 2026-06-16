@@ -73,14 +73,16 @@ module.exports = {
         "desktop": "80px"
       },
       fontFamily: {
-        "display-xl": ["var(--font-hanken)"],
-        "label-caps": ["var(--font-hanken)"],
-        "body-md": ["var(--font-serif)"],
-        "button": ["var(--font-hanken)"],
-        "display-xl-mobile": ["var(--font-hanken)"],
-        "body-lg": ["var(--font-serif)"],
-        "headline-md": ["var(--font-hanken)"],
-        "headline-lg": ["var(--font-hanken)"]
+        sans: ["var(--font-hanken)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
+        "display-xl": ["var(--font-hanken)", "sans-serif"],
+        "label-caps": ["var(--font-hanken)", "sans-serif"],
+        "body-md": ["var(--font-serif)", "serif"],
+        "button": ["var(--font-hanken)", "sans-serif"],
+        "display-xl-mobile": ["var(--font-hanken)", "sans-serif"],
+        "body-lg": ["var(--font-serif)", "serif"],
+        "headline-md": ["var(--font-hanken)", "sans-serif"],
+        "headline-lg": ["var(--font-hanken)", "sans-serif"]
       },
       fontSize: {
         "display-xl": ["96px", { "lineHeight": "100px", "letterSpacing": "-0.04em", "fontWeight": "700" }],

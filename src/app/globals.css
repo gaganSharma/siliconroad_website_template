@@ -4,7 +4,13 @@
 
 @layer base {
   body {
-    @apply bg-background text-on-background font-body-md overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container;
+    @apply bg-background text-on-background font-sans overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans;
+  }
+  p {
+    @apply font-serif;
   }
 }
 
